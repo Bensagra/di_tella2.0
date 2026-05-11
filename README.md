@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TruthScore AI
 
-## Getting Started
+Plataforma web para analizar la confiabilidad de noticias con un score explicable de 0 a 100. Permite evaluar texto, titulo o URL, y entrega una clasificacion con senales positivas y negativas, claims detectados y una recomendacion final.
 
-First, run the development server:
+## Funcionalidades
+
+- Analisis por criterios: fuente, calidad, tono, verificacion y multimedia.
+- Score ponderado con semaforo de riesgo.
+- Explicacion clara y recomendaciones de accion.
+- Historial local de analisis realizados.
+- Arquitectura modular lista para integrar IA.
+
+## Stack
+
+- Next.js (App Router) + React + TypeScript
+- Tailwind CSS
+- API route `POST /api/analyze`
+
+## Comandos
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+La app corre en `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## API
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`POST /api/analyze`
 
-## Learn More
+Body JSON:
 
-To learn more about Next.js, take a look at the following resources:
+```json
+{
+	"text": "Texto a analizar",
+	"title": "Titulo opcional",
+	"url": "https://sitio.com/noticia"
+}
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Respuesta: `score`, `riskLevel`, `classification`, `summary`, `positiveSignals`, `negativeSignals`, `claims`, `recommendation`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Variables de entorno
 
-## Deploy on Vercel
+Copiar `.env.example` a `.env.local` y completar cuando se integre un LLM:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+OPENAI_API_KEY=
+OPENAI_MODEL=
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notas
+
+El motor actual es heuristico y explicable. La integracion con modelos de IA queda preparada en la arquitectura de servicios.
